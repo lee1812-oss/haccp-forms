@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HACCP 일지·기록양식 통합 열람</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HACCP 일지"><meta name="theme-color" content="#0b2f5b">
+<style>
+:root{--nv:#0b2f5b;--nv2:#123f78;--bl:#1d5fbf;--bl2:#e9f1fc;--ln:#d3dae4;--ln2:#e6eaf0;--bg:#f4f6f9;--tx:#1a2230;--tx2:#3b4656;--gd:#8a5a14;--ok:#1f7a3a;--wn:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Pretendard','Malgun Gothic','맑은 고딕',sans-serif;font-size:17px;color:var(--tx);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;line-height:1.55}
+a{color:inherit}
+button{font-family:inherit}
+.nw{white-space:nowrap}
+/* 상단 */
+.util{background:var(--nv);color:#cfdbec;font-size:14px}
+.util .in{max-width:1480px;margin:0 auto;padding:6px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.util .ver{background:#fff;color:var(--nv);font-weight:800;border-radius:4px;padding:2px 9px;white-space:nowrap}
+.util .sp{flex:1}
+.hd{background:#fff;border-bottom:1px solid var(--ln)}
+.hd .in{max-width:1480px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer}
+.emb{width:48px;height:48px;border-radius:50%;background:var(--nv);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10.5px;letter-spacing:-.3px;border:3px solid #c9d6ea}
+.logo .t1{font-size:24px;font-weight:800;color:var(--nv);letter-spacing:-.5px;white-space:nowrap}
+.logo .t2{font-size:14px;color:var(--tx2);white-space:nowrap}
+.hsearch{flex:1;display:flex;justify-content:flex-end;gap:6px;min-width:280px}
+.hsearch input{width:min(420px,100%);height:54px;border:2px solid var(--nv);border-radius:4px;padding:0 14px;font-size:17px}
+.hsearch button{height:54px;padding:0 22px;background:var(--nv);color:#fff;border:0;border-radius:4px;font-size:17px;font-weight:700;cursor:pointer}
+.gnb{background:var(--nv2)}
+.gnb .in{max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap}
+.gnb a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:700;padding:0 26px;line-height:56px;cursor:pointer;border-bottom:4px solid transparent}
+.gnb a:hover,.gnb a.on{background:#0a2a52;border-bottom-color:#7fb0ff}
+.gnb .cnt{font-size:13px;font-weight:600;color:#bcd2f3;margin-left:4px}
+/* 본문 틀 */
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px 40px;display:flex;gap:24px;align-items:flex-start}
+.lnb{width:290px;flex:none;margin-top:22px;background:#fff;border:1px solid var(--ln);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.lnb h2{margin:0;background:var(--nv);color:#fff;font-size:20px;padding:18px 18px}
+.lnb .mid{border-top:1px solid var(--ln2)}
+.lnb .mid>button{width:100%;text-align:left;background:#f7f9fc;border:0;padding:13px 16px;font-size:16.5px;font-weight:800;color:var(--nv);display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:52px}
+.lnb .mid>button .ar{font-size:13px;color:#7a8799}
+.lnb .mid ul{list-style:none;margin:0;padding:4px 0 8px}
+.lnb .mid li a{display:flex;justify-content:space-between;gap:8px;padding:9px 16px 9px 26px;font-size:16px;text-decoration:none;color:var(--tx);cursor:pointer;min-height:44px;align-items:center;position:relative}
+.lnb .mid li a:before{content:'';position:absolute;left:14px;top:50%;width:5px;height:5px;background:#9aa8bb;border-radius:50%;transform:translateY(-50%)}
+.lnb .mid li a:hover{background:var(--bl2)}
+.lnb .mid li a.on{background:var(--bl);color:#fff;font-weight:700}
+.lnb .mid li a.on:before{background:#fff}
+.lnb .n{font-size:13px;background:#eef2f7;color:#2b3a50;border-radius:10px;padding:1px 8px;font-weight:700;white-space:nowrap}
+.lnb a.on .n{background:#fff;color:var(--bl)}
+.content{flex:1;min-width:0;padding-top:22px}
+.loc{font-size:14.5px;color:var(--tx2);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.loc b{color:var(--nv)}
+.ptit{font-size:30px;font-weight:800;color:var(--nv);margin:0 0 16px;padding-bottom:14px;border-bottom:2px solid var(--nv);letter-spacing:-.6px;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ptit small{font-size:16px;color:var(--tx2);font-weight:600}
+/* 요약 칸 */
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ln);background:#fff;margin-bottom:18px}
+.stat>div{padding:14px 18px;border-right:1px solid var(--ln2)}
+.stat>div:last-child{border-right:0}
+.stat .k{font-size:14.5px;color:var(--tx2);font-weight:700}
+.stat .v{font-size:28px;font-weight:800;color:var(--nv);line-height:1.2}
+.stat .v small{font-size:15px;color:var(--tx2);font-weight:700;margin-left:3px}
+/* 검색 상자 */
+.sbox{background:#fff;border:1px solid var(--ln);border-top:3px solid var(--nv);padding:16px 18px;margin-bottom:18px}
+.sbox .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.sbox label{display:flex;flex-direction:column;font-size:14.5px;font-weight:800;color:var(--tx2);gap:4px;flex:1;min-width:170px}
+.sbox select,.sbox input{height:50px;border:1px solid #b8c3d2;border-radius:3px;padding:0 10px;font-size:16.5px;background:#fff;color:var(--tx)}
+.btn{height:50px;padding:0 20px;border-radius:3px;font-size:16.5px;font-weight:700;cursor:pointer;border:1px solid var(--nv);background:#fff;color:var(--nv);white-space:nowrap}
+.btn.p{background:var(--nv);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+/* 세부 양식 */
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.vars button{min-height:42px;padding:4px 14px;border:1px solid var(--ln);background:#fff;border-radius:3px;font-size:15.5px;cursor:pointer;color:var(--tx)}
+.vars button.on{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:700}
+.vars .lab{align-self:center;font-weight:800;color:var(--tx2);font-size:15px;margin-right:4px}
+/* 결과 머리 */
+.rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rh .tot{font-size:17px;font-weight:700} .rh .tot b{color:var(--bl);font-size:19px}
+.rh .sp{flex:1}
+.rh select{height:44px;font-size:15.5px;border:1px solid #b8c3d2;border-radius:3px;padding:0 8px}
+.seg{display:flex;border:1px solid var(--nv);border-radius:3px;overflow:hidden}
+.seg button{height:44px;padding:0 14px;border:0;background:#fff;color:var(--nv);font-size:15.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--nv);color:#fff}
+/* 표 */
+table.lst{width:100%;border-collapse:collapse;background:#fff;border-top:2px solid var(--nv)}
+.lst th{background:#f1f4f8;font-size:15.5px;color:var(--nv);padding:11px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.lst td{border-bottom:1px solid var(--ln2);padding:9px 8px;font-size:16px;vertical-align:middle}
+.lst tr:hover td{background:#f8fbff}
+.lst .c{text-align:center}
+.lst .th{width:88px}
+.lst .th img{width:80px;height:100px;object-fit:contain;object-position:top;border:1px solid var(--ln);background:#fff;display:block;cursor:pointer}
+.lst .tt{font-weight:800;color:var(--nv);cursor:pointer;font-size:17px}
+.lst .tt:hover{text-decoration:underline}
+.lst .s{font-size:14.5px;color:var(--tx2);margin-top:2px}
+.lst input[type=checkbox],.card input[type=checkbox]{width:22px;height:22px;cursor:pointer}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:3px;padding:1px 7px;white-space:nowrap;border:1px solid}
+.tag.br{background:var(--gd);color:#fff;border-color:var(--gd)}
+.tag.ug{background:#eef3fb;color:var(--nv2);border-color:#cbd8ec}
+.tag.pg{background:#fff7e8;color:#8a4b00;border-color:#f0d29a}
+.lk{display:inline-flex;align-items:center;height:40px;padding:0 12px;border:1px solid #b8c3d2;border-radius:3px;font-size:14.5px;text-decoration:none;color:var(--nv);font-weight:700;background:#fff;white-space:nowrap}
+/* 카드 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column;position:relative}
+.card:hover{border-color:var(--bl);box-shadow:0 4px 14px rgba(11,47,91,.15)}
+.card .im{height:290px;border-bottom:1px solid var(--ln2);cursor:pointer;background:#fafbfc}
+.card .im img{width:100%;height:100%;object-fit:contain;object-position:top}
+.card .cb{position:absolute;top:8px;left:8px;background:#fff;border:1px solid var(--ln);border-radius:3px;padding:3px 4px;line-height:0}
+.card .ci{padding:10px 12px;font-size:15px}
+.card .ci .tt{font-weight:800;color:var(--nv);font-size:16.5px;cursor:pointer;line-height:1.35}
+.card .ci .s{color:var(--tx2);font-size:14px;margin-top:3px}
+.pager{display:flex;justify-content:center;gap:4px;margin:20px 0 4px;flex-wrap:wrap}
+.pager button{min-width:44px;height:44px;border:1px solid var(--ln);background:#fff;font-size:16px;cursor:pointer;color:var(--tx)}
+.pager button.on{background:var(--nv);color:#fff;border-color:var(--nv);font-weight:800}
+.empty{background:#fff;border:1px solid var(--ln);padding:50px;text-align:center;font-size:18px;color:var(--tx2)}
+/* 홈 */
+.hero{background:linear-gradient(120deg,#0b2f5b 0%,#16508f 100%);color:#fff;padding:30px 28px;margin:22px 0 18px;border-radius:2px}
+.hero h1{margin:0 0 6px;font-size:30px;letter-spacing:-.6px}
+.hero p{margin:0;font-size:17px;color:#d8e5f7}
+.sec{background:#fff;border:1px solid var(--ln);margin-bottom:18px}
+.sec>h3{margin:0;padding:14px 18px;font-size:20px;color:var(--nv);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:8px}
+.sec>h3:before{content:'';width:5px;height:20px;background:var(--bl);display:inline-block}
+.sec .bd{padding:16px 18px}
+.tax{display:block}.tax .col{margin-bottom:14px}.tax .ms{display:grid;grid-template-columns:repeat(5,1fr)}.tax .m{border-right:1px solid var(--ln2)}.tax .m.big{grid-column:span 3}.tax .m.big .lst3{columns:3;column-gap:28px}.tax .m.big .lst3 a{break-inside:avoid}@media (max-width:1100px){.tax .ms{grid-template-columns:repeat(2,1fr)!important}.tax .m.big{grid-column:1/-1}.tax .m.big .lst3{columns:2}}
+.tax .col{border:1px solid var(--ln)}
+.tax .col h4{margin:0;background:var(--nv);color:#fff;padding:11px 14px;font-size:18px;display:flex;justify-content:space-between;cursor:pointer}
+.tax .col h4 span{font-size:14px;color:#c6d6ee;font-weight:600}
+.tax .m{padding:8px 14px 10px;border-top:1px solid var(--ln2)}
+.tax .m b{display:block;font-size:15.5px;color:var(--nv2);margin-bottom:3px}
+.tax .m a{display:flex;justify-content:space-between;font-size:15px;padding:3px 0;text-decoration:none;cursor:pointer;color:var(--tx)}
+.tax .m a:hover{color:var(--bl);text-decoration:underline}
+.tax .m a i{font-style:normal;color:var(--tx2);font-size:13.5px}
+table.grid{width:100%;border-collapse:collapse;border-top:2px solid var(--nv)}
+.grid th{background:#f1f4f8;color:var(--nv);font-size:15px;padding:9px;border:1px solid var(--ln)}
+.grid td{border:1px solid var(--ln2);padding:8px 10px;font-size:15.5px}
+.grid td.c{text-align:center}
+.grid a{cursor:pointer;color:var(--bl);font-weight:700;text-decoration:none}
+.grid a:hover{text-decoration:underline}
+ol.guide{margin:0;padding-left:22px;font-size:16px}
+ol.guide li{margin-bottom:5px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.mids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mbox{background:#fff;border:1px solid var(--ln);border-top:3px solid var(--bl);padding:14px 16px}
+.mbox h4{margin:0 0 8px;font-size:19px;color:var(--nv)}
+.mbox a{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--ln2);text-decoration:none;cursor:pointer;font-size:16px}
+.mbox a:hover{color:var(--bl)}
+/* 비교 바 */
+.cmpbar{position:fixed;left:0;right:0;bottom:0;background:var(--nv);color:#fff;z-index:30;display:none}
+.cmpbar.on{display:block}
+.cmpbar .in{max-width:1480px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmpbar .chipx{background:#fff;color:var(--nv);border-radius:3px;padding:4px 10px;font-size:14.5px;font-weight:700;display:flex;gap:6px;align-items:center}
+.cmpbar .chipx button{border:0;background:none;color:#b91c1c;font-size:16px;cursor:pointer;font-weight:900}
+.cmpbar .btn{border-color:#fff}
+/* 보기창 */
+.mod{position:fixed;inset:0;background:rgba(8,18,34,.82);z-index:50;display:none}
+.mod.on{display:flex;flex-direction:column}
+.mod .bar{background:#fff;border-bottom:3px solid var(--nv);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mod .bar .ti{flex:1;min-width:260px}
+.mod .bar .ti b{font-size:19px;color:var(--nv)}
+.mod .bar .ti div{font-size:14.5px;color:var(--tx2)}
+.mod .bar .btn{height:50px}
+.mod .body{flex:1;overflow:auto;padding:16px}
+.dinfo{max-width:1100px;margin:0 auto 12px;background:#fff;border-top:2px solid var(--nv)}
+.dinfo table{width:100%;border-collapse:collapse}
+.dinfo th{background:#f1f4f8;color:var(--nv);text-align:left;width:120px;padding:8px 12px;border-bottom:1px solid var(--ln);font-size:15px;white-space:nowrap}
+.dinfo td{padding:8px 12px;border-bottom:1px solid var(--ln2);font-size:15.5px}
+.pages img{display:block;margin:0 auto 14px;background:#fff;max-width:min(1100px,100%);box-shadow:0 2px 16px rgba(0,0,0,.5)}
+.pages.fit img{width:100%}
+.cmpgrid{display:grid;gap:12px;align-items:start}
+.cmpgrid .cc{background:#fff;border-top:3px solid var(--nv)}
+.cmpgrid .cc .h{padding:8px 10px;font-size:14.5px;border-bottom:1px solid var(--ln)}
+.cmpgrid .cc .h b{display:block;color:var(--nv);font-size:16px}
+.cmpgrid .cc img{width:100%;display:block;border-bottom:1px solid var(--ln2)}
+.ft{background:#2a3442;color:#c4ccd8;font-size:14.5px;margin-top:20px}
+.ft .in{max-width:1480px;margin:0 auto;padding:22px 20px;line-height:1.8}
+.ft b{color:#fff}
+.mobsel{display:none}
+.num{color:#b91c1c;font-weight:800}.lim{background:#fff8ec;border-left:4px solid #d97706;padding:6px 10px;font-size:15px;margin-top:6px;line-height:1.5}.lim b.k{color:#92400e;margin-right:6px}
+.tag.real{background:#e8f6ec;color:#166534;border-color:#a7d7b5}.tag.ph{background:#f3f4f6;color:#374151;border-color:#cfd4dc}.tag.cc{background:#0b2f5b;color:#fff;border-color:#0b2f5b}
+.limtxt{font-size:16.5px;line-height:1.6}.lst td.lt{min-width:320px}.subnote{background:#f8fafc;border:1px solid var(--ln);padding:10px 14px;font-size:15px;margin-bottom:14px;color:var(--tx2)}
+.relf{display:flex;gap:10px;flex-wrap:wrap}.relf a{display:block;width:150px;background:#fff;border:1px solid var(--ln);cursor:pointer;text-decoration:none;font-size:13.5px}.relf a img{width:100%;height:170px;object-fit:contain;object-position:top;border-bottom:1px solid var(--ln2)}.relf a span{display:block;padding:5px 7px;color:var(--nv);font-weight:700}
+.secT{max-width:1100px;margin:16px auto 8px;font-size:18px;font-weight:800;color:#fff;border-left:5px solid #7fb0ff;padding-left:10px}
+.pt th.cl{background:#e6f4ea;color:#14532d}.pt th.gn{background:#eef2f7}.pt td.clv{background:#f6fbf7}.pt td.st{font-weight:800;white-space:nowrap}.pt td.s1{background:#e3f6e5}.pt td.s2{background:#fff6cf}.pt td.s3{background:#fde2e2}.pt td b{font-size:16.5px}
+@media (max-width:980px){ .sec .bd{overflow-x:auto;padding:10px} .grid td,.grid th{font-size:14px;padding:6px} .hero h1{font-size:23px}  .lst td.lt{min-width:0}  body{overflow-x:hidden} .util .in>span:first-child{display:none} .logo .t2{white-space:normal} .logo{min-width:0} .hd .in{flex-wrap:wrap} .lst td,.lst th{padding:8px 5px} .lst .th{width:70px} .lst .th img{width:62px;height:80px} .cmpgrid{grid-template-columns:1fr!important} 
+ .lnb{display:none}.wrap{display:block;padding:0 12px 80px}.mobsel{display:block;margin:16px 0 0}
+ .mobsel select{width:100%;height:54px;font-size:17px;border:2px solid var(--nv);border-radius:3px;padding:0 10px;background:#fff}
+ .stat{grid-template-columns:repeat(2,1fr)}.stat>div:nth-child(2){border-right:0}.stat>div:nth-child(-n+2){border-bottom:1px solid var(--ln2)}
+ .two{grid-template-columns:1fr}.gnb a{padding:0 14px;font-size:16px;line-height:50px}
+ .lst .hide-m{display:none}.ptit{font-size:24px}.logo .t1{font-size:20px}.hsearch{min-width:0;width:100%}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.card .im{height:220px}
+}
+@media print{.util,.hd,.gnb,.lnb,.cmpbar,.ft,.sbox,.pager{display:none}}
+</style></head>
+<body>
+<div class="util"><div class="in"><span>출처: 한국식품안전관리인증원 HACCP종합자료실 「표준기준서자료」·「HACCP기록양식자료」 공개 자료</span><span class="sp"></span><span id="uinfo"></span><span class="ver" id="ver"></span></div></div>
+<div class="hd"><div class="in"><a class="logo" onclick="go('#/')"><div class="emb">HACCP</div><div><div class="t1">HACCP 일지·기록양식 통합 열람</div><div class="t2">표준기준서 속 빈 양식을 일지 종류별로 모아 비교합니다</div></div></a>
+<form class="hsearch" onsubmit="event.preventDefault();go('#/s?q='+encodeURIComponent(document.getElementById('hq').value))"><input id="hq" placeholder="양식명·기준서·업종 검색 (예: 방충, 빵류, 금속검출)"><button>검색</button></form></div></div>
+<nav class="gnb"><div class="in" id="gnb"></div></nav>
+<div class="wrap"><aside class="lnb" id="lnb"></aside><main class="content" id="main"></main></div>
+<div class="ft"><div class="in"><b>HACCP 일지·기록양식 통합 열람</b> · <span id="fver"></span><br>
+원본: 한국식품안전관리인증원(www.haccp.or.kr) HACCP종합자료실 공개 첨부파일. 양식 그림은 원본 PDF(한글 파일은 PDF로 변환)에서 해당 쪽을 잘라 만든 것입니다. 「원본 파일」은 인증원 자료실의 첨부파일(한글·PDF·압축)을 바로 내려받습니다.<br>
+양식명·분류·업종은 원본 글자를 읽어 자동으로 정리했으므로, 실제 적용 전에는 원본 기준서의 해당 쪽을 확인하시기 바랍니다.</div></div>
+<div class="cmpbar" id="cmpbar"><div class="in"><b>비교 담기</b><span id="cmpchips" style="display:flex;gap:6px;flex-wrap:wrap"></span><span style="flex:1"></span><button class="btn p" onclick="openCmp()" style="background:#fff;color:var(--nv)">선택 양식 나란히 비교</button><button class="btn" style="background:transparent;color:#fff" onclick="S.sel=[];renderCmpBar();rerender()">모두 해제</button></div></div>
+<div class="mod" id="mod"><div class="bar" id="mbar"></div><div class="body" id="mbody"></div></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fd=d=>d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6);
+const S={sel:[],view:localStorage.getItem('hv')||'list',sort:'new',page:1,list:[],cur:-1,zoom:false};
+D.forEach((d,i)=>d.id=i);
+const CNT={}; D.forEach(d=>CNT[d.c]=(CNT[d.c]||0)+1);
+const catPath={}; TAX.forEach(t=>t.mid.forEach(m=>m.c.forEach(c=>catPath[c]={t,m})));
+const tcount=t=>t.mid.reduce((s,m)=>s+m.c.reduce((a,c)=>a+(CNT[c]||0),0),0);
+const mcount=m=>m.c.reduce((a,c)=>a+(CNT[c]||0),0);
+const dp=t=>{let s=t;while(/\([^()]*\)/.test(s))s=s.replace(/\([^()]*\)/g,'');return s.replace(/[()]/g,'');};
+const vkey=t=>dp(t).replace(/^선행요건관리\s*양식\s*\d+\s*/,'').replace(/[\s·ㆍ․‧,.\/]/g,'');
+const shortCat=c=>c.replace(/^CCP 모니터링 · /,'');
+$('ver').textContent=META.ver; $('fver').textContent=META.ver+' · 자료 수집 '+META.col; $('uinfo').textContent='수록 양식 '+D.length.toLocaleString()+'건';
+function go(h){ if(location.hash===h) route(); else location.hash=h; }
+function qs(){ const i=location.hash.indexOf('?'); return new URLSearchParams(i<0?'':location.hash.slice(i+1)); }
+function gnb(active){ $('gnb').innerHTML='<a class="'+(active==='home'?'on':'')+'" onclick="go(\'#/\')">홈</a>'+TAX.filter(t=>tcount(t)).map(t=>'<a class="'+(active===t.id?'on':'')+'" onclick="go(\'#/t/'+t.id+'\')">'+esc(t.n)+'<span class="cnt">'+tcount(t)+'</span></a>').join('')+'<a class="'+(active==='lim'?'on':'')+'" onclick="go(\'#/lim\')">한계기준 모음<span class="cnt">'+L.length+'</span></a><a class="'+(active==='s'?'on':'')+'" onclick="go(\'#/s\')">전체 검색</a><a class="'+(active==='ref'?'on':'')+'" onclick="go(\'#/ref\')">원본 자료실</a>'; }
+function lnb(t,cur){ if(!t){ $('lnb').style.display='none'; return; } $('lnb').style.display='';
+ $('lnb').innerHTML='<h2>'+esc(t.n)+'</h2>'+t.mid.filter(m=>mcount(m)).map((m,i)=>'<div class="mid"><button onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">'+esc(m.n)+'<span class="ar">'+mcount(m)+'건</span></button><ul>'+m.c.filter(c=>CNT[c]).map(c=>'<li><a class="'+(c===cur?'on':'')+'" onclick="go(\'#/c/'+encodeURIComponent(c)+'\')"><span>'+esc(shortCat(c))+'</span><span class="n">'+CNT[c]+'</span></a></li>').join('')+(m.n==='방충·방서 관리'?'<li><a class="'+(cur==='__pest'?'on':'')+'" onclick="go(\'#/pest\')"><span>청결·일반구역 관리기준</span><span class="n">기준표</span></a></li>':'')+'</ul></div>').join(''); }
+function mobsel(t,cur){ if(!t) return ''; return '<div class="mobsel"><select onchange="go(\'#/c/\'+encodeURIComponent(this.value))"><option value="">'+esc(t.n)+' · 일지 선택</option>'+t.mid.filter(m=>mcount(m)).map(m=>'<optgroup label="'+esc(m.n)+'">'+m.c.filter(c=>CNT[c]).map(c=>'<option value="'+esc(c)+'" '+(c===cur?'selected':'')+'>'+esc(shortCat(c))+' ('+CNT[c]+')</option>').join('')+'</optgroup>').join('')+'</select></div>'; }
+function statBox(arr){ const std=new Set(arr.map(d=>d.s)).size, up=new Set(arr.map(d=>d.un)).size; const last=arr.reduce((m,d)=>d.dt>m?d.dt:m,'00000000'); const first=arr.reduce((m,d)=>d.dt<m?d.dt:m,'99999999');
+ return '<div class="stat"><div><div class="k">수록 양식</div><div class="v">'+arr.length+'<small>건</small></div></div><div><div class="k">출처 기준서</div><div class="v">'+std+'<small>건</small></div></div><div><div class="k">업종</div><div class="v">'+up+'<small>개</small></div></div><div><div class="k">게시 기간</div><div class="v" style="font-size:21px;padding-top:5px">'+(arr.length?fd(first).slice(0,4)+' ~ '+fd(last):'-')+'</div></div></div>'; }
+/* ---------- 홈 ---------- */
+function home(){ gnb('home'); lnb(null);
+ const byU={}; D.forEach(d=>{const k=d.ug+'|'+d.un; (byU[k]=byU[k]||{g:d.ug,n:d.un,c:0,last:''}); byU[k].c++; if(d.dt>byU[k].last) byU[k].last=d.dt;});
+ const GO=['베이커리·과자류','일반 식품','주류','축산물 가공·유통','집단급식소','농장·사육단계','사료','공통'];
+ const ur=Object.values(byU).sort((a,b)=>GO.indexOf(a.g)-GO.indexOf(b.g)||b.c-a.c);
+ const posts={}; D.forEach(d=>{ if(!posts[d.s]||posts[d.s].dt<d.dt) posts[d.s]={s:d.s,dt:d.dt,n:0,un:d.un}; posts[d.s].n++; }); const recent=Object.values(posts).sort((a,b)=>b.dt.localeCompare(a.dt)).slice(0,10);
+ $('main').innerHTML='<div class="hero"><h1>HACCP 일지·기록양식 통합 열람</h1><p>인증원 표준기준서 '+new Set(D.map(d=>d.s)).size+'건에서 빈 양식 '+D.length.toLocaleString()+'건을 뽑아 일지 종류·업종·게시연도별로 정리했습니다. 같은 일지의 연도별·업종별 양식을 나란히 비교해 자사 일지를 만드는 참고자료로 쓰십시오.</p></div>'+statBox(D)+
+ '<div class="sec"><h3>일지 분류 체계</h3><div class="bd"><div class="tax">'+TAX.filter(t=>tcount(t)).map(t=>'<div class="col'+(t.id==='prp'?' wide':'')+'"><h4 onclick="go(\'#/t/'+t.id+'\')">'+esc(t.n)+'<span>'+tcount(t)+'건</span></h4><div class="ms" style="grid-template-columns:repeat('+Math.min(5,t.mid.filter(m=>mcount(m)).reduce((s,m)=>s+(m.c.filter(c=>CNT[c]).length>6?3:1),0))+',1fr)">'+t.mid.filter(m=>mcount(m)).map(m=>{const cs=m.c.filter(c=>CNT[c]); return '<div class="m'+(cs.length>6?' big':'')+'"><b>'+esc(m.n)+'</b><div class="lst3">'+cs.map(c=>'<a onclick="go(\'#/c/'+encodeURIComponent(c)+'\')"><span>'+esc(shortCat(c))+'</span><i>'+CNT[c]+'</i></a>').join('')+'</div></div>';}).join('')+'</div></div>').join('')+'</div></div></div>'+
+ '<div class="sec"><h3>한계기준 모음 (공정별)</h3><div class="bd"><table class="grid"><thead><tr><th>공정</th><th>한계기준</th><th>수치 예시</th><th>대표 예시 (수치가 있는 최근 기준서)</th></tr></thead><tbody>'+LSUBS.filter(s=>L.some(x=>x.sub===s)).map(s=>{const a=L.filter(x=>x.sub===s); const r=a.filter(x=>x.k).sort((p,q)=>q.dt.localeCompare(p.dt))[0]||a.filter(x=>x.real).sort((p,q)=>q.dt.localeCompare(p.dt))[0]; return '<tr><td><a onclick="go(\'#/lim/'+encodeURIComponent(s)+'\')">'+esc(s)+'</a></td><td class="c">'+a.length+'</td><td class="c">'+a.filter(x=>x.real).length+'</td><td style="font-size:14.5px">'+(r?hl(r.cl.slice(0,90))+' <span style="color:var(--tx2)">('+esc(r.un)+', '+r.dt.slice(0,4)+')</span>':'-')+'</td></tr>';}).join('')+'</tbody></table></div></div>'+'<div class="two"><div class="sec"><h3>업종별 수록 현황</h3><div class="bd"><table class="grid"><thead><tr><th>업종군</th><th>업종</th><th>양식 수</th><th>최근 게시</th></tr></thead><tbody>'+ur.map(u=>'<tr><td>'+esc(u.g)+'</td><td><a onclick="go(\'#/s?u='+encodeURIComponent(u.n)+'\')">'+esc(u.n)+'</a></td><td class="c">'+u.c+'</td><td class="c nw">'+fd(u.last)+'</td></tr>').join('')+'</tbody></table></div></div>'+
+ '<div><div class="sec"><h3>최근 게시 기준서</h3><div class="bd"><table class="grid"><thead><tr><th>게시일</th><th>기준서</th><th>양식</th></tr></thead><tbody>'+recent.map(p=>'<tr><td class="c nw">'+fd(p.dt)+'</td><td><a onclick="go(\'#/s?std='+encodeURIComponent(p.s)+'\')">'+esc(p.s)+'</a></td><td class="c">'+p.n+'</td></tr>').join('')+'</tbody></table></div></div>'+
+ '<div class="sec"><h3>이용 안내</h3><div class="bd"><ol class="guide"><li>위 메뉴에서 대분류를 고르고, 왼쪽 목록에서 일지를 누르면 같은 일지끼리 모아 보입니다.</li><li>「업종」「게시연도」「세부 양식명」으로 범위를 좁힐 수 있습니다.</li><li>양식 앞 네모 칸에 체크하면 아래에 담기고, 「선택 양식 나란히 비교」로 최대 4건을 한 화면에서 비교합니다.</li><li>양식을 누르면 크게 보이며, 「원본 PDF」로 기준서의 해당 쪽을 엽니다.</li><li><span class="tag br">빵류</span> 표시는 빵류 기준서에서 나온 양식입니다.</li></ol></div></div></div></div>';
+}
+/* ---------- 대분류 ---------- */
+function topPage(id){ const t=TAX.find(x=>x.id===id); if(!t) return home(); gnb(id); lnb(t,null); const arr=D.filter(d=>catPath[d.c]&&catPath[d.c].t===t);
+ $('main').innerHTML=mobsel(t,'')+'<div class="loc">홈 › <b>'+esc(t.n)+'</b></div><h2 class="ptit">'+esc(t.n)+'<small>중분류 '+t.mid.filter(m=>mcount(m)).length+'개 · 일지 '+t.mid.reduce((s,m)=>s+m.c.filter(c=>CNT[c]).length,0)+'종</small></h2>'+statBox(arr)+
+ '<div class="mids">'+t.mid.filter(m=>mcount(m)).map(m=>'<div class="mbox"><h4>'+esc(m.n)+' <span class="tag ug">'+mcount(m)+'건</span></h4>'+m.c.filter(c=>CNT[c]).map(c=>'<a onclick="go(\'#/c/'+encodeURIComponent(c)+'\')"><span>'+esc(shortCat(c))+'</span><b>'+CNT[c]+'</b></a>').join('')+'</div>').join('')+'</div>'; }
+/* ---------- 목록 ---------- */
+function filters(base,q,showCat){ const ugs=[...new Set(base.map(d=>d.ug))]; const uns=[...new Set(base.filter(d=>!q.get('g')||d.ug===q.get('g')).map(d=>d.un))].sort((a,b)=>a.localeCompare(b,'ko')); const ys=[...new Set(base.map(d=>d.dt.slice(0,4)))].sort().reverse();
+ const opt=(arr,v,all)=>'<option value="">'+all+'</option>'+arr.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
+ return '<form class="sbox" onsubmit="event.preventDefault();applyF(this)"><div class="row">'+(showCat?'<label>대분류<select name="t">'+'<option value="">전체</option>'+TAX.filter(t=>tcount(t)).map(t=>'<option value="'+t.id+'" '+(q.get('t')===t.id?'selected':'')+'>'+esc(t.n)+'</option>').join('')+'</select></label>':'')+
+ '<label>업종군<select name="g" onchange="this.form.u.value=\'\';applyF(this.form)">'+opt(ugs,q.get('g'),'전체')+'</select></label><label>업종<select name="u" onchange="applyF(this.form)">'+opt(uns,q.get('u'),'전체')+'</select></label><label>게시연도<select name="y" onchange="applyF(this.form)">'+opt(ys,q.get('y'),'전체')+'</select></label><label style="flex:2;min-width:220px">검색어<input name="q" value="'+esc(q.get('q')||'')+'" placeholder="양식명·기준서명"></label><button class="btn p">검색</button><button type="button" class="btn" onclick="go(location.hash.split(\'?\')[0])">초기화</button></div></form>'; }
+function applyF(f){ const p=new URLSearchParams(qs()); ['t','g','u','y','q'].forEach(k=>{ if(!f[k]) return; const v=f[k].value.trim(); if(v) p.set(k,v); else p.delete(k); }); p.delete('v'); p.delete('p'); go(location.hash.split('?')[0]+'?'+p.toString()); }
+function match(d,q){ if(q.get('g')&&d.ug!==q.get('g')) return false; if(q.get('u')&&d.un!==q.get('u')) return false; if(q.get('y')&&d.dt.slice(0,4)!==q.get('y')) return false; if(q.get('std')&&d.s!==q.get('std')) return false; if(q.get('t')&&!(catPath[d.c]&&catPath[d.c].t.id===q.get('t'))) return false;
+ const w=(q.get('q')||'').replace(/\s/g,''); if(w&&!(d.t+d.s+d.d+d.un+d.c).replace(/\s/g,'').includes(w)) return false; return true; }
+function listPage(cat){ const q=qs(); let t=null,m=null,base;
+ if(cat){ ({t,m}=catPath[cat]||{}); base=D.filter(d=>d.c===cat); gnb(t?t.id:''); lnb(t,cat); } else { base=D; gnb('s'); lnb(null); }
+ let arr=base.filter(d=>match(d,q));
+ const vmap={}; arr.forEach(d=>{const k=vkey(d.t); (vmap[k]=vmap[k]||{n:0,t:dp(d.t).replace(/^선행요건관리\s*양식\s*\d+\s*/,'').trim()}).n++;}); const vk=Object.entries(vmap).sort((a,b)=>b[1].n-a[1].n);
+ const v=q.get('v'); if(v) arr=arr.filter(d=>vkey(d.t)===v);
+ const so=q.get('o')||'new'; arr.sort(so==='up'?(a,b)=>a.ug.localeCompare(b.ug,'ko')||a.un.localeCompare(b.un,'ko')||b.dt.localeCompare(a.dt):so==='nm'?(a,b)=>a.t.localeCompare(b.t,'ko')||b.dt.localeCompare(a.dt):(a,b)=>b.dt.localeCompare(a.dt)||b.br-a.br||a.un.localeCompare(b.un,'ko'));
+ S.list=arr; const per=S.view==='list'?20:24; const pages=Math.max(1,Math.ceil(arr.length/per)); const pg=Math.min(pages,+(q.get('p')||1)); const slice=arr.slice((pg-1)*per,pg*per);
+ const title=cat?shortCat(cat):(q.get('std')?q.get('std'):'전체 양식 검색'); const loc=cat?'홈 › '+esc(t.n)+' › '+esc(m.n)+' › <b>'+esc(shortCat(cat))+'</b>':'홈 › <b>전체 검색</b>';
+ let h=(cat?mobsel(t,cat):'')+'<div class="loc">'+loc+'</div><h2 class="ptit">'+esc(title)+(cat&&/^CCP 모니터링/.test(cat)?'<small>중요관리점(CCP) 모니터링 일지 · 공정별</small>':'')+'</h2>'+statBox(base.filter(d=>match(d,q)))+filters(base,q,!cat);
+ if(cat==='방충·방서 점검표') h+='<div class="subnote" style="border-left:4px solid var(--bl);display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1;min-width:240px"><b style="color:var(--nv)">청결구역·일반구역 포획 개체수 기준(1~3단계)과 조치사항</b>을 기준서 형식별로 정리했습니다.</span><button class="btn p" onclick="go(\'#/pest\')">관리기준 보기 →</button></div>';
+ if(vk.length>1) h+='<div class="vars"><span class="lab">세부 양식명</span><button class="'+(v?'':'on')+'" onclick="setQ(\'v\',\'\')">전체 '+vk.reduce((s,x)=>s+x[1].n,0)+'</button>'+vk.map(([k,o])=>'<button class="'+(v===k?'on':'')+'" onclick="setQ(\'v\',\''+k+'\')">'+esc(o.t)+' '+o.n+'</button>').join('')+'</div>';
+ h+='<div class="rh"><span class="tot">총 <b>'+arr.length+'</b>건</span><span class="nw" style="color:var(--tx2);font-size:15px">('+pg+'/'+pages+'쪽)</span><span class="sp"></span><select onchange="setQ(\'o\',this.value)"><option value="new" '+(so==='new'?'selected':'')+'>최신 게시순</option><option value="up" '+(so==='up'?'selected':'')+'>업종순</option><option value="nm" '+(so==='nm'?'selected':'')+'>양식명순</option></select><div class="seg"><button class="'+(S.view==='list'?'on':'')+'" onclick="setView(\'list\')">목록형</button><button class="'+(S.view==='card'?'on':'')+'" onclick="setView(\'card\')">사진형</button></div></div>';
+ if(!arr.length) h+='<div class="empty">조건에 맞는 양식이 없습니다. 조건을 바꾸거나 「초기화」를 눌러 주십시오.</div>';
+ else if(S.view==='list'){ h+='<table class="lst"><thead><tr><th>비교</th><th>번호</th><th>미리보기</th><th>양식명 · 기준서</th><th class="hide-m">업종</th><th class="hide-m">게시일</th><th class="hide-m">원본</th></tr></thead><tbody>'+slice.map((d,i)=>{const idx=(pg-1)*per+i; return '<tr><td class="c"><input type="checkbox" '+(S.sel.includes(d.id)?'checked':'')+' onchange="togSel('+d.id+',this)"></td><td class="c">'+(arr.length-idx)+'</td><td class="th"><img loading="lazy" src="'+d.pp[0].i+'" onclick="openD('+idx+')" alt=""></td><td><div class="tt" onclick="openD('+idx+')">'+esc(d.t)+'</div><div class="s">'+(d.br&&d.un!=='빵류'?'<span class="tag br">빵류</span> ':'')+(cat?'':'<span class="tag ug">'+esc(shortCat(d.c))+'</span> ')+esc(d.s)+(d.pp.length>1?' <span class="tag pg">'+d.pp.length+'쪽</span>':'')+'</div>'+(d.lim?'<div class="lim"><b class="k">한계기준</b>'+hl(d.lim)+' '+realTag(d.limReal)+'</div>':'')+'</td><td class="c hide-m"><span class="tag ug">'+esc(d.un)+'</span></td><td class="c hide-m nw">'+fd(d.dt)+'</td><td class="c hide-m"><a class="lk" href="'+d.src+'" target="_blank">'+d.pp[0].p+'쪽</a></td></tr>';}).join('')+'</tbody></table>'; }
+ else { h+='<div class="cards">'+slice.map((d,i)=>{const idx=(pg-1)*per+i; return '<div class="card"><label class="cb"><input type="checkbox" '+(S.sel.includes(d.id)?'checked':'')+' onchange="togSel('+d.id+',this)"></label><div class="im" onclick="openD('+idx+')"><img loading="lazy" src="'+d.pp[0].i+'" alt=""></div><div class="ci"><div class="tt" onclick="openD('+idx+')">'+esc(d.t)+'</div><div class="s">'+(d.br&&d.un!=='빵류'?'<span class="tag br">빵류</span> ':'')+'<span class="tag '+(d.un==='빵류'?'br':'ug')+'">'+esc(d.un)+'</span> <span class="nw">'+fd(d.dt)+'</span></div><div class="s">'+esc(d.s)+'</div></div></div>';}).join('')+'</div>'; }
+ if(pages>1){ h+='<div class="pager">'; const a=Math.max(1,pg-4),b=Math.min(pages,a+9); if(pg>1) h+='<button onclick="setQ(\'p\','+(pg-1)+')">‹</button>'; for(let i=a;i<=b;i++) h+='<button class="'+(i===pg?'on':'')+'" onclick="setQ(\'p\','+i+')">'+i+'</button>'; if(pg<pages) h+='<button onclick="setQ(\'p\','+(pg+1)+')">›</button>'; h+='</div>'; }
+ $('main').innerHTML=h; }
+function setQ(k,v){ const p=new URLSearchParams(qs()); if(v===''||v==null) p.delete(k); else p.set(k,v); if(k!=='p') p.delete('p'); go(location.hash.split('?')[0]+'?'+p.toString()); }
+function setView(v){ S.view=v; localStorage.setItem('hv',v); setQ('p',''); }
+/* ---------- 원본 자료실 ---------- */
+function refPage(){ gnb('ref'); lnb(null); const q=qs(); const b=q.get('b')||''; const w=(q.get('q')||'').replace(/\s/g,'');
+ const arr=REF.filter(r=>(!b||r.b===b)&&(!w||(r.t+r.f.map(x=>x.n).join('')).replace(/\s/g,'').includes(w)));
+ $('main').innerHTML='<div class="loc">홈 › <b>원본 자료실</b></div><h2 class="ptit">원본 자료실<small>인증원 게시글 '+REF.length+'건 · 첨부 '+REF.reduce((s,r)=>s+r.f.length,0)+'개</small></h2>'+
+ '<form class="sbox" onsubmit="event.preventDefault();go(\'#/ref?b=\'+encodeURIComponent(this.b.value)+\'&q=\'+encodeURIComponent(this.q.value))"><div class="row"><label>게시판<select name="b"><option value="">전체</option><option '+(b==='표준기준서자료'?'selected':'')+'>표준기준서자료</option><option '+(b==='HACCP기록양식자료'?'selected':'')+'>HACCP기록양식자료</option></select></label><label style="flex:2">검색어<input name="q" value="'+esc(q.get('q')||'')+'" placeholder="게시글 제목·파일명"></label><button class="btn p">검색</button><button type="button" class="btn" onclick="go(\'#/ref\')">초기화</button></div></form>'+
+ '<div class="rh"><span class="tot">총 <b>'+arr.length+'</b>건</span></div><table class="lst"><thead><tr><th>번호</th><th>게시판</th><th>제목 · 첨부파일</th><th class="hide-m">게시일</th><th class="hide-m">수록 양식</th></tr></thead><tbody>'+arr.map((r,i)=>'<tr><td class="c">'+(arr.length-i)+'</td><td class="c"><span class="tag ug">'+esc(r.b)+'</span></td><td><div class="tt" style="cursor:default">'+esc(r.t)+'</div><div class="s">'+r.f.map(x=>'<a href="'+x.h+'" target="_blank" style="display:inline-block;margin:3px 10px 0 0;color:var(--bl)">'+esc(x.n)+'</a>').join('')+'</div>'+(r.note?'<div class="s" style="color:var(--wn);font-weight:700">※ '+esc(r.note)+'</div>':'')+'</td><td class="c hide-m nw">'+fd(r.dt)+'</td><td class="c hide-m">'+(r.k?'<a class="lk" onclick="go(\'#/s?std='+encodeURIComponent(r.t)+'\')">'+r.k+'건 보기</a>':'-')+'</td></tr>').join('')+'</tbody></table>'; }
+/* ---------- 보기창 ---------- */
+function openD(i){ S.cur=i; const d=S.list[i]; if(!d) return; const cp=catPath[d.c]; $('mod').classList.add('on'); document.body.style.overflow='hidden';
+ $('mbar').innerHTML='<div class="ti"><b>'+esc(d.t)+'</b> '+(d.br?'<span class="tag br">빵류</span>':'')+'<div>'+esc(cp?cp.t.n+' › '+cp.m.n+' › '+shortCat(d.c):d.c)+' · '+(i+1)+' / '+S.list.length+'</div></div><button class="btn" onclick="openD('+(i-1)+')" '+(i>0?'':'disabled')+'>◀ 이전</button><button class="btn" onclick="openD('+(i+1)+')" '+(i<S.list.length-1?'':'disabled')+'>다음 ▶</button><button class="btn" onclick="S.zoom=!S.zoom;openD('+i+')">'+(S.zoom?'화면 맞춤':'크게 보기')+'</button><button class="btn" onclick="togSel('+d.id+');openD('+i+')">'+(S.sel.includes(d.id)?'비교 빼기':'비교 담기')+'</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+d.src+'" target="_blank">원본 파일</a><button class="btn p" onclick="closeM()">닫기 ✕</button>';
+ $('mbody').innerHTML='<div class="dinfo"><table><tr><th>양식명</th><td><b>'+esc(d.t)+'</b></td><th>분류</th><td>'+esc(cp?cp.m.n+' › '+shortCat(d.c):d.c)+'</td></tr><tr><th>업종</th><td>'+esc(d.ug)+' › '+esc(d.un)+'</td><th>게시일</th><td class="nw">'+fd(d.dt)+' ('+esc(d.b)+')</td></tr><tr><th>기준서</th><td colspan="3">'+esc(d.s)+'</td></tr><tr><th>원본 파일</th><td colspan="3">'+esc(d.d)+' · '+d.pp.map(p=>p.p+'쪽'+(p.hf?(p.hf==1?'(앞쪽 절반)':'(뒤쪽 절반)'):'')).join(', ')+'</td></tr>'+limRows(d)+'</table></div><div class="pages '+(S.zoom?'':'fit')+'">'+d.pp.map(p=>'<img src="'+p.i+'" style="'+(S.zoom?'max-width:none;width:1500px':'')+'">').join('')+'</div>';
+ $('mbody').scrollTop=0; }
+function closeM(){ $('mod').classList.remove('on'); document.body.style.overflow=''; }
+function togSel(id,el){ const k=S.sel.indexOf(id); if(k>=0) S.sel.splice(k,1); else { if(S.sel.length>=4){ alert('비교는 최대 4건까지 담을 수 있습니다.'); if(el) el.checked=false; return; } S.sel.push(id);} renderCmpBar(); }
+function renderCmpBar(){ $('cmpbar').classList.toggle('on',S.sel.length>0); $('cmpchips').innerHTML=S.sel.map(id=>{const d=D[id]; return '<span class="chipx">'+esc(d.t.slice(0,18))+' · '+esc(d.un)+' '+d.dt.slice(0,4)+'<button onclick="togSel('+id+');rerender()">✕</button></span>';}).join(''); }
+function openCmp(){ if(S.sel.length<2){ alert('비교할 양식을 2건 이상 담아 주십시오.'); return; } const arr=S.sel.map(id=>D[id]); $('mod').classList.add('on'); document.body.style.overflow='hidden';
+ $('mbar').innerHTML='<div class="ti"><b>선택 양식 나란히 비교</b><div>'+arr.length+'건 · 그림을 누르면 크게 볼 수 있습니다</div></div><button class="btn p" onclick="closeM()">닫기 ✕</button>';
+ $('mbody').innerHTML='<div class="cmpgrid" style="grid-template-columns:repeat('+arr.length+',minmax(260px,1fr))">'+arr.map(d=>'<div class="cc"><div class="h"><b>'+esc(d.t)+'</b>'+(d.br&&d.un!=='빵류'?'<span class="tag br">빵류</span> ':'')+'<span class="tag '+(d.un==='빵류'?'br':'ug')+'">'+esc(d.un)+'</span> '+fd(d.dt)+'<br>'+esc(d.s)+' · <a href="'+d.src+'" target="_blank" style="color:var(--bl)">원본 파일</a></div>'+d.pp.map(p=>'<a href="'+p.i+'" target="_blank"><img src="'+p.i+'"></a>').join('')+'</div>').join('')+'</div>'; }
+function rerender(){ route(); }
+document.addEventListener('keydown',e=>{ if(!$('mod').classList.contains('on')) return; if(e.key==='Escape') closeM(); if(e.key==='ArrowLeft'&&S.cur>0&&$('mbar').innerText.includes('이전')) openD(S.cur-1); if(e.key==='ArrowRight'&&S.cur<S.list.length-1&&$('mbar').innerText.includes('다음')) openD(S.cur+1); });
+
+/* ---------- 한계기준 ---------- */
+L.forEach(x=>{ x.forms=D.filter(d=>d.pdf===x.pdf && /CCP 모니터링|특수공정|시간차/.test(d.c) && (d.c.replace('CCP 모니터링 · ','')===x.sub || (x.code && d.t.replace(/\s/g,'').includes(x.code.replace(/-/g,'').replace('CCP','CCP-').replace('CCP--','CCP-')))) ).map(d=>d.id); });
+function hl(s){ return esc(s).replace(/(\d[\d.,]*\s*(?:±\s*\d[\d.,]*)?\s*(?:~|∼|-|～)?\s*\d*[\d.,]*\s*(?:℃|°C|ppm|mm\s?[ΦɸφΦ]?|mmΦ|분|초|시간|%|kgf\/cm\s?2|bar|lux|g|kg|BPM)?(?:\s*(?:이상|이하|이내|미만))?)/g,'<span class="num">$1</span>').replace(/○|◦|§/g,'<br>·').replace(/^<br>/,''); }
+function realTag(r){ return r==null?'':(r?'<span class="tag real">수치 예시</span>':'<span class="tag ph">빈칸 예시(000)</span>'); }
+function limRows(d){ const pl=L.filter(x=>x.pdf===d.pdf && (x.forms.includes(d.id))); if(!d.lim&&!pl.length) return '';
+ return (d.lim?'<tr><th>한계기준<br>(일지 양식)</th><td colspan="3" class="limtxt">'+hl(d.lim)+' '+realTag(d.limReal)+'</td></tr>':'')+(pl.length?'<tr><th>한계기준<br>(같은 기준서<br>HACCP Plan)</th><td colspan="3" class="limtxt">'+pl.map(x=>'<div style="margin-bottom:6px">'+(x.code?'<span class="tag cc">'+esc(x.code)+'</span> ':'')+hl(x.cl)+' '+realTag(x.real)+' <a class="lk" style="height:34px" onclick="openLById('+x.id+')">근거 '+x.p+'쪽 보기</a></div>').join('')+'</td></tr>':''); }
+function limLnb(cur){ $('lnb').style.display=''; const c={}; L.forEach(x=>c[x.sub]=(c[x.sub]||0)+1);
+ $('lnb').innerHTML='<h2>한계기준 모음</h2><div class="mid"><button>공정별 한계기준<span class="ar">'+L.length+'건</span></button><ul><li><a class="'+(cur===''?'on':'')+'" onclick="go(\'#/lim\')"><span>전체 공정</span><span class="n">'+L.length+'</span></a></li>'+LSUBS.filter(s=>c[s]).map(s=>'<li><a class="'+(s===cur?'on':'')+'" onclick="go(\'#/lim/'+encodeURIComponent(s)+'\')"><span>'+esc(s)+'</span><span class="n">'+c[s]+'</span></a></li>').join('')+'</ul></div>'; }
+function limPage(sub){ gnb('lim'); limLnb(sub); const q=qs(); let base=L.filter(x=>!sub||x.sub===sub);
+ let arr=base.filter(x=>(!q.get('g')||x.ug===q.get('g'))&&(!q.get('u')||x.un===q.get('u'))&&(!q.get('y')||x.dt.slice(0,4)===q.get('y'))&&(!q.get('r')||String(x.real)===q.get('r'))&&(!q.get('q')||(x.cl+x.s+x.un+x.code+x.proc).replace(/\s/g,'').includes(q.get('q').replace(/\s/g,''))));
+ const so=q.get('o')||'new'; arr.sort(so==='up'?(a,b)=>a.ug.localeCompare(b.ug,'ko')||a.un.localeCompare(b.un,'ko')||b.dt.localeCompare(a.dt):(a,b)=>b.k-a.k||b.real-a.real||b.dt.localeCompare(a.dt)); if(so==='dt') arr.sort((a,b)=>b.dt.localeCompare(a.dt));
+ S.llist=arr; const per=20, pages=Math.max(1,Math.ceil(arr.length/per)), pg=Math.min(pages,+(q.get('p')||1)), slice=arr.slice((pg-1)*per,pg*per);
+ const ugs=[...new Set(base.map(x=>x.ug))], uns=[...new Set(base.filter(x=>!q.get('g')||x.ug===q.get('g')).map(x=>x.un))].sort((a,b)=>a.localeCompare(b,'ko')), ys=[...new Set(base.map(x=>x.dt.slice(0,4)))].sort().reverse();
+ const opt=(a,v)=>'<option value="">전체</option>'+a.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
+ const std=new Set(base.map(x=>x.s)).size, real=base.filter(x=>x.real).length;
+ let h='<div class="mobsel"><select onchange="go(\'#/lim\'+(this.value?\'/\'+encodeURIComponent(this.value):\'\'))"><option value="">전체 공정</option>'+LSUBS.filter(s=>L.some(x=>x.sub===s)).map(s=>'<option '+(s===sub?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>';
+ h+='<div class="loc">홈 › 한계기준 모음 › <b>'+esc(sub||'전체 공정')+'</b></div><h2 class="ptit">'+esc(sub||'한계기준 모음')+'<small>기준서 HACCP Plan(중요관리점 관리기준)에 적힌 한계기준</small></h2>';
+ h+='<div class="stat"><div><div class="k">한계기준</div><div class="v">'+base.length+'<small>건</small></div></div><div><div class="k">수치 예시가 있는 것</div><div class="v">'+real+'<small>건</small></div></div><div><div class="k">출처 기준서</div><div class="v">'+std+'<small>건</small></div></div><div><div class="k">업종</div><div class="v">'+new Set(base.map(x=>x.un)).size+'<small>개</small></div></div></div>';
+ h+='<div class="subnote">※ 최근 소규모 표준기준서(2020·2025·2026년)는 한계기준이 「000±0℃」처럼 빈칸 예시로 되어 있고, 실제 숫자 예시는 2017년판 등 이전 기준서와 업종별 기준서에 있습니다. 「수치 구분」에서 <span class="tag real">수치 예시</span>만 골라 볼 수 있습니다. 한계기준은 자사 제품·설비로 검증(유효성 평가)한 값으로 정해야 합니다.</div>';
+ h+='<form class="sbox" onsubmit="event.preventDefault();limF(this)"><div class="row"><label>업종군<select name="g" onchange="this.form.u.value=\'\';limF(this.form)">'+opt(ugs,q.get('g'))+'</select></label><label>업종<select name="u" onchange="limF(this.form)">'+opt(uns,q.get('u'))+'</select></label><label>게시연도<select name="y" onchange="limF(this.form)">'+opt(ys,q.get('y'))+'</select></label><label>수치 구분<select name="r" onchange="limF(this.form)"><option value="">전체</option><option value="1" '+(q.get('r')==='1'?'selected':'')+'>수치 예시 있음</option><option value="0" '+(q.get('r')==='0'?'selected':'')+'>빈칸 예시(000)</option></select></label><label style="flex:2;min-width:200px">검색어<input name="q" value="'+esc(q.get('q')||'')+'" placeholder="예: 품온, 200℃, Fe, ppm"></label><button class="btn p">검색</button><button type="button" class="btn" onclick="go(location.hash.split(\'?\')[0])">초기화</button></div></form>';
+ h+='<div class="rh"><span class="tot">총 <b>'+arr.length+'</b>건</span><span class="nw" style="color:var(--tx2);font-size:15px">('+pg+'/'+pages+'쪽)</span><span class="sp"></span><select onchange="setQ(\'o\',this.value)"><option value="new" '+(so==='new'?'selected':'')+'>수치 예시 먼저</option><option value="dt" '+(so==='dt'?'selected':'')+'>최신 게시순</option><option value="up" '+(so==='up'?'selected':'')+'>업종순</option></select><button class="btn" style="height:44px" onclick="limCsv()">엑셀(CSV)로 받기</button></div>';
+ if(!arr.length) h+='<div class="empty">조건에 맞는 한계기준이 없습니다.</div>';
+ else h+='<table class="lst"><thead><tr><th>번호</th><th>공정 · CCP</th><th>한계기준</th><th class="hide-m">업종 · 기준서</th><th class="hide-m">게시일</th><th>근거</th></tr></thead><tbody>'+slice.map((x,i)=>{const idx=(pg-1)*per+i; return '<tr><td class="c">'+(arr.length-idx)+'</td><td class="c">'+(x.code?'<span class="tag cc">'+esc(x.code)+'</span><br>':'')+'<span style="font-size:14.5px">'+esc(x.proc||x.sub)+'</span></td><td class="lt"><div class="limtxt">'+hl(x.cl)+'</div><div style="margin-top:4px">'+realTag(x.real)+(x.forms.length?' <span class="tag ug">관련 일지 '+x.forms.length+'건</span>':'')+'</div></td><td class="hide-m"><span class="tag '+(x.un==='빵류'?'br':'ug')+'">'+esc(x.un)+'</span><div class="s" style="font-size:14px;color:var(--tx2);margin-top:3px">'+esc(x.s)+'</div></td><td class="c hide-m nw">'+fd(x.dt)+'</td><td class="c"><button class="btn" style="height:44px;padding:0 12px" onclick="openL('+idx+')">'+x.p+'쪽 보기</button></td></tr>';}).join('')+'</tbody></table>';
+ if(pages>1){ h+='<div class="pager">'; const a=Math.max(1,pg-4),b=Math.min(pages,a+9); if(pg>1) h+='<button onclick="setQ(\'p\','+(pg-1)+')">‹</button>'; for(let i=a;i<=b;i++) h+='<button class="'+(i===pg?'on':'')+'" onclick="setQ(\'p\','+i+')">'+i+'</button>'; if(pg<pages) h+='<button onclick="setQ(\'p\','+(pg+1)+')">›</button>'; h+='</div>'; }
+ $('main').innerHTML=h; }
+function limCsv(){ const rows=[['공정','CCP 번호','공정명(원문)','한계기준','수치 구분','업종군','업종','기준서','게시일','원본 파일','원본 쪽']].concat(S.llist.map(x=>[x.sub,x.code,x.proc,x.cl,x.real?'수치 예시':'빈칸 예시(000)',x.ug,x.un,x.s,fd(x.dt),x.d,x.p]));
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='한계기준_모음_'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'.csv'; a.click(); }
+function limF(f){ const p=new URLSearchParams(qs()); ['g','u','y','r','q'].forEach(k=>{ const v=f[k].value.trim(); if(v) p.set(k,v); else p.delete(k); }); p.delete('p'); go(location.hash.split('?')[0]+'?'+p.toString()); }
+function openLById(id){ S.llist=[L[id]]; openL(0); }
+function openL(i){ const x=S.llist[i]; if(!x) return; S.lcur=i; $('mod').classList.add('on'); document.body.style.overflow='hidden';
+ const sets=LSET.filter(s=>s.pdf===x.pdf && (s.sub===x.sub || (x.code&&s.code&&s.code.replace(/[-\s]/g,'')===x.code.replace(/[-\s]/g,''))));
+ $('mbar').innerHTML='<div class="ti"><b>'+esc(x.sub)+(x.code?' · '+esc(x.code):'')+' 한계기준</b> '+realTag(x.real)+'<div>'+esc(x.un)+' · '+esc(x.s)+' · '+(i+1)+' / '+S.llist.length+'</div></div><button class="btn" onclick="openL('+(i-1)+')" '+(i>0?'':'disabled')+'>◀ 이전</button><button class="btn" onclick="openL('+(i+1)+')" '+(i<S.llist.length-1?'':'disabled')+'>다음 ▶</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+x.src+'" target="_blank">원본 파일</a><button class="btn p" onclick="closeM()">닫기 ✕</button>';
+ let b='<div class="dinfo"><table><tr><th>공정</th><td>'+esc(x.sub)+(x.proc?' ('+esc(x.proc)+')':'')+'</td><th>CCP 번호</th><td>'+esc(x.code||'표기 없음')+'</td></tr><tr><th>한계기준</th><td colspan="3" class="limtxt">'+hl(x.cl)+' '+realTag(x.real)+'</td></tr><tr><th>업종</th><td>'+esc(x.ug)+' › '+esc(x.un)+'</td><th>게시일</th><td class="nw">'+fd(x.dt)+'</td></tr><tr><th>기준서</th><td colspan="3">'+esc(x.s)+'</td></tr><tr><th>근거 위치</th><td colspan="3">'+esc(x.d)+' · '+x.p+'쪽'+(x.hf?(x.hf==1?'(앞쪽 절반)':'(뒤쪽 절반)'):'')+'</td></tr></table></div>';
+ b+='<div class="secT">근거 쪽 (기준서 HACCP Plan)</div><div class="pages fit"><img src="'+x.im.i+'"></div>';
+ if(sets.length) b+='<div class="secT">한계기준 설정 근거 (실험·유효성 평가 쪽) '+sets.length+'쪽</div><div class="pages fit">'+sets.map(s=>'<img src="'+s.im.i+'">').join('')+'</div>';
+ if(x.forms.length){ b+='<div class="secT">이 한계기준을 쓰는 일지 양식 '+x.forms.length+'건</div><div style="max-width:1100px;margin:0 auto 20px" class="relf">'+x.forms.map(id=>{const d=D[id]; return '<a onclick="S.list=['+id+'].map(k=>D[k]);openD(0)"><img src="'+d.pp[0].i+'"><span>'+esc(d.t)+'</span></a>';}).join('')+'</div>'; }
+ $('mbody').innerHTML=b; $('mbody').scrollTop=0; }
+
+
+/* ---------- 방충·방서 관리기준 (청결·일반구역) ---------- */
+const FAM={
+ A:{n:'신형 (2024~2026년 기준서, 2025 빵류 포함)',short:'신형 · 하절기/동절기',seasons:[
+  {s:'하절기 (5월~10월)',rows:[['1단계','1~5','1~5','1~7','1~7','1'],['2단계','6~8','6~8','8~12','8~12','2~3'],['3단계','9 이상','9 이상','13 이상','13 이상','4 이상']],around:'1'},
+  {s:'동절기 (11월~4월)',rows:[['1단계','1~3','1~3','1~5','1~5','1'],['2단계','4~6','4~6','6~10','6~10','2~3'],['3단계','7 이상','7 이상','11 이상','11 이상','3 이상']],around:'1'}],
+  act:[['1단계','각 출입문 상/하, 좌/우 틈새 밀폐 확인 · 창문 밀폐 및 창문 배수구멍 밀폐 확인 · 문 열고 작업 중이었는지 확인 · 방충·방서 설비 점검'],['2단계','1단계 조치 + 서식장소 및 취약지역 확인'],['3단계','2단계 조치 + 구제 실시'],['작업장 주변','서식장소 및 취약지역 확인 · 구제 실시']],unit:'개체수(설치류는 마리)'},
+ B:{n:'2020년 개정 소규모 기준서형 (2020 빵류·과자·떡·음료·즉석, 2022년 개정 면류·냉동수산·어육소시지·초콜릿)',short:'2020 소규모형 · 하계/동계 · 구역별',seasons:[
+  {s:'하계 (4월~9월)',rows:[['1단계','3마리 이하','1마리 이하','5마리 이하','2마리 이하','-'],['2단계','4~10마리','2~3마리','6~15마리','3~10마리','1~2마리 (일반구역)'],['3단계','11마리 이상','4마리 이상','16마리 이상','11마리 이상','3마리 이상 (일반구역)']],around:'3마리 이상 (쥐)'},
+  {s:'동계 (10월~3월)',rows:[['1단계','2마리 이하','1마리 이하','3마리 이하','1마리 이하','-'],['2단계','3~4마리','2~3마리','4~10마리','2~5마리','1~2마리 (일반구역)'],['3단계','5마리 이상','4마리 이상','11마리 이상','6마리 이상','3마리 이상 (일반구역)']],around:'3마리 이상 (쥐)'}],
+  act:[['1단계','작업장 내 밀폐관리 확인 · 작업장 내 방충설비 점검(방충망, 에어커튼 등) · 발생원인 분석·기록유지'],['2단계','1단계 조치 + 서식장소 및 취약지역 확인 및 배수로 등 청소'],['3단계','2단계 조치 + 작업장 주변 등 방역 조치'],['쥐(설치류 등)','서식장소 및 취약지역 확인 및 개보수 · 조리장 주변 살충제, 구서제 추가 설치 및 투여']],unit:'총 개체수(마리)',zones:[['빵류·과자·떡·즉석섭취','입고전실(1), 계량실(2), 성형실(3) 등','가열실(4), 내포장실(5) 등'],['음료류·면류·냉동수산 등','전처리실(1), 창고(2), 외포장실(3) 등','내포장실(4), 충전실(5) 등']],note:'2022년 개정본(2023.03 게시)은 동계에 「점검주기 1회/2주」가 덧붙어 있습니다.'},
+ C:{n:'2015~2017년 기준서형 (맥주·약주·순대·알기쉬운 HACCP)',short:'2017형 · 계절 구분 없음 · 단독 증가 기준',seasons:[
+  {s:'계절 구분 없음 (2017 맥주·약주는 「하절기」 표기)',rows:[['1단계','1~5','1~5','1~7','1~7','1'],['2단계','6~8','6~8','8~12','8~12','2~3'],['3단계','8 이상','8 이상','12 이상','12 이상','3 이상'],['단독 개체수 증가','7 이상','7 이상','12 이상','12 이상','3 이상']],around:'1'}],
+  act:[['1단계','각 출입문 틈새 밀폐 확인 · 창문 및 배수구멍 밀폐 확인 · 문 열고 작업 여부 확인 · 방충/방서 설비 점검'],['2단계','1단계 조치 + 서식장소 및 취약지역 확인'],['3단계·단독 증가','2단계 조치 + 구제 실시'],['작업장 주변','서식장소 및 취약지역 확인 · 구제 실시']],unit:'개체수'},
+ C9:{n:'2017·2022년 소규모 기준서형 (과·채가공품·절임식품·조미김·커피·특수용도식품)',short:'소규모 2017/2022형 · 3단계 9/13',seasons:[
+  {s:'계절 구분 없음',rows:[['1단계','1~5','1~5','1~7','1~7','1'],['2단계','6~8','6~8','8~12','8~12','2~3'],['3단계','9 이상','9 이상','13 이상','13 이상','3 이상'],['단독 개체수 증가','7 이상','7 이상','12 이상','12 이상','3 이상']],around:'1'}],
+  act:[['1단계~3단계','C형(2017형)과 같은 조치사항'],['작업장 주변','서식장소 및 취약지역 확인 · 구제 실시']],unit:'개체수'}};
+const FAMORD=['A','B','C','C9'];
+function famTable(k){ const F=FAM[k]; return F.seasons.map(se=>'<div style="margin:12px 0 4px;font-weight:800;color:var(--nv);font-size:17px">○ '+esc(se.s)+'</div><table class="grid pt"><thead><tr><th rowspan="2">단계</th><th colspan="2" class="cl">청결구역</th><th colspan="2" class="gn">일반구역</th><th rowspan="2">설치류</th></tr><tr><th class="cl">비래해충</th><th class="cl">보행해충</th><th class="gn">비래해충</th><th class="gn">보행해충</th></tr></thead><tbody>'+se.rows.map(r=>'<tr><td class="c st s'+(r[0].match(/\d/)||['x'])[0]+'">'+esc(r[0])+'</td>'+r.slice(1,5).map((v,i)=>'<td class="c '+(i<2?'clv':'gnv')+'"><b>'+esc(v)+'</b></td>').join('')+'<td class="c"><b>'+esc(r[5])+'</b></td></tr>').join('')+'<tr><td class="c st">작업장 주변</td><td colspan="4" class="c" style="color:var(--tx2)">-</td><td class="c"><b>'+esc(se.around)+'</b></td></tr></tbody></table>').join(''); }
+function pestPage(){ const t=TAX.find(x=>x.id==='prp'); gnb('prp'); lnb(t,'__pest'); const cnt={}; PEST.forEach(p=>cnt[p.fam]=(cnt[p.fam]||0)+1);
+ const bread=PEST.filter(p=>p.un==='빵류').sort((a,b)=>a.dt.localeCompare(b.dt));
+ let h='<div class="loc">홈 › 선행요건관리 › 방충·방서 관리 › <b>청결·일반구역 관리기준</b></div><h2 class="ptit">방충·방서 관리기준 (청결구역·일반구역)<small>포획 개체수 단계별 기준과 조치사항</small></h2>';
+ h+='<div class="stat"><div><div class="k">기준표가 있는 기준서</div><div class="v">'+PEST.length+'<small>건</small></div></div><div><div class="k">기준 형식</div><div class="v">4<small>가지</small></div></div><div><div class="k">근거 쪽</div><div class="v">'+PEST.reduce((s,p)=>s+p.pages.length,0)+'<small>쪽</small></div></div><div><div class="k">최신 게시</div><div class="v" style="font-size:21px;padding-top:5px">'+fd(PEST[0].dt)+'</div></div></div>';
+ h+='<div class="subnote" style="border-left:4px solid #b45309;background:#fff8ec;color:var(--tx)"><b style="color:#92400e">꼭 알아 두실 점</b><ol class="guide" style="margin-top:4px"><li>인증원 표준기준서는 이 개체수 기준을 모두 「관리 기준 예시」로 제시합니다. 정해진 하나의 숫자가 아니라 기준서 형식마다 숫자가 다릅니다.</li><li>2026년 식육추출가공품 기준서에는 「반드시, 작업장 내 발생되는 해충별 포획현황 추이를 고려하여 포획기준 수정하여 반영 필요」라고 적혀 있습니다.</li><li>그래서 우리 일지에는 아래 예시를 출발점으로 삼고, 실제 포획 기록이 쌓이면 우리 작업장에 맞게 고쳐 정하는 것이 맞습니다.</li></ol></div>';
+ h+='<div class="sec"><h3>빵류 기준서의 기준 변화</h3><div class="bd"><table class="grid"><thead><tr><th>게시일</th><th>기준서</th><th>방충·방서 개체수 기준</th><th>근거</th></tr></thead><tbody><tr><td class="c nw">2017.02.08</td><td>소규모업체를 위한 표준기준서(과자·빵·떡 등)</td><td>단계별 개체수 기준표 없음. 일반위생관리 및 공정점검표에 「주간(목요일) 쥐덫, 해충유인 포획장치에 포획된 개체수」 기록 칸만 있음</td><td class="c">-</td></tr>'+bread.map(p=>'<tr><td class="c nw">'+fd(p.dt)+'</td><td>'+esc(p.s)+'</td><td><span class="tag cc">'+esc(FAM[p.fam].short)+'</span></td><td class="c"><button class="btn" style="height:42px" onclick="openPest('+PEST.indexOf(p)+')">근거 '+p.pages.map(x=>x.p).join('·')+'쪽</button></td></tr>').join('')+'</tbody></table></div></div>';
+ h+=FAMORD.map(k=>{const F=FAM[k]; const docs=PEST.filter(p=>p.fam===k); return '<div class="sec"><h3>'+(k==='A'?'① ':k==='B'?'② ':k==='C'?'③ ':'④ ')+esc(F.n)+'</h3><div class="bd"><div style="font-size:15px;color:var(--tx2)">단위: '+esc(F.unit)+' · 이 형식을 쓰는 기준서 '+docs.length+'건</div>'+famTable(k)+
+  (F.zones?'<div style="margin:14px 0 4px;font-weight:800;color:var(--nv);font-size:17px">○ 청결구역·일반구역 구분 예시</div><table class="grid"><thead><tr><th>업종</th><th class="gn">일반구역</th><th class="cl">청결구역</th></tr></thead><tbody>'+F.zones.map(z=>'<tr><td>'+esc(z[0])+'</td><td>'+esc(z[1])+'</td><td>'+esc(z[2])+'</td></tr>').join('')+'</tbody></table>':'')+
+  '<div style="margin:14px 0 4px;font-weight:800;color:var(--nv);font-size:17px">○ 단계별 조치사항</div><table class="grid"><tbody>'+F.act.map(a=>'<tr><th style="width:150px">'+esc(a[0])+'</th><td>'+esc(a[1])+'</td></tr>').join('')+'</tbody></table>'+(F.note?'<div class="s" style="margin-top:6px;color:var(--wn);font-weight:700">※ '+esc(F.note)+'</div>':'')+
+  '<div style="margin:14px 0 4px;font-weight:800;color:var(--nv);font-size:17px">○ 이 형식의 근거 기준서</div><div class="relf">'+docs.map(p=>'<a onclick="openPest('+PEST.indexOf(p)+')"><img loading="lazy" src="'+p.pages[0].i+'"><span>'+fd(p.dt).slice(0,7)+' · '+esc(p.un)+'</span></a>').join('')+'</div></div></div>';}).join('');
+ h+='<div class="sec"><h3>방충·방서 관리 계획 예시 (2025년 빵류 기준서)</h3><div class="bd"><table class="grid"><thead><tr><th>시설종류</th><th>설치 위치</th><th>자체 점검주기</th><th>외부 점검주기</th><th>점검자</th></tr></thead><tbody>'+[['트랩(쥐먹이)','공장 주변, 폐기물 처리장','1회/주','1회/월'],['트랩(설치류)','작업장 출입구, 창고','1회/주','1회/월'],['살충등','작업장 외곽','1회/주','1회/월'],['유인 포충등','작업장 내부','1회/주','1회/월'],['트랩(보행성)','작업장 내부, 창고','1회/주','1회/월'],['트랩(화랑곡나방)','작업장 내부, 창고','1회/주','1회/월'],['분무소독','작업장 주변 소독','1회/월(10~5월) · 2회/월(6~9월)','1회/월(10~5월) · 2회/월(6~9월)']].map((r,i)=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+(i===0?'<td rowspan="7" class="c">방역담당</td>':'')+'</tr>').join('')+'</tbody></table></div></div>';
+ $('main').innerHTML=mobsel(t,'')+h; }
+function openPest(i){ const p=PEST[i]; $('mod').classList.add('on'); document.body.style.overflow='hidden';
+ $('mbar').innerHTML='<div class="ti"><b>방충·방서 관리기준 근거 · '+esc(p.un)+'</b> <span class="tag cc">'+esc(FAM[p.fam].short)+'</span><div>'+fd(p.dt)+' · '+esc(p.s)+'</div></div><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+p.src+'" target="_blank">원본 파일</a><button class="btn p" onclick="closeM()">닫기 ✕</button>';
+ $('mbody').innerHTML='<div class="pages fit">'+p.pages.map(x=>'<img src="'+x.i+'">').join('')+'</div>'; $('mbody').scrollTop=0; }
+
+function route(){ closeM(); const h=location.hash.split('?')[0]; window.scrollTo(0,0);
+ if(h.startsWith('#/c/')) listPage(decodeURIComponent(h.slice(4))); else if(h.startsWith('#/t/')) topPage(h.slice(4)); else if(h==='#/s') listPage(null); else if(h==='#/ref') refPage(); else if(h==='#/pest') pestPage(); else if(h.startsWith('#/lim')) limPage(decodeURIComponent(h.slice(6))); else home(); renderCmpBar(); }
+window.addEventListener('hashchange',route); route();
+</script>
+</body></html>
